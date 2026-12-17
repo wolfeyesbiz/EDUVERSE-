@@ -1,0 +1,6 @@
+{
+  "name": "EDUVERSE",
+  "description": "Explainable Personalized Learning Gap Detection and Remediation System for VTU Engineering Students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

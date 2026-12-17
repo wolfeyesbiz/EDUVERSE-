@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EDUVERSE — Explainable Learning Gap Detection & Remediation</title>
+    <meta name="description" content="Explainable Personalized Learning Gap Detection and Remediation System for VTU Engineering Students." />
+    <meta property="og:title" content="EDUVERSE — Don't teach more. Find what's missing." />
+    <meta property="og:description" content="Explainable Personalized Learning Gap Detection and Remediation System for VTU Engineering Students." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('eduverse_theme') || 'dark';
+          var g = localStorage.getItem('eduverse_reveal_glow');
+          var a = localStorage.getItem('eduverse_animations');
+          var root = document.documentElement;
+          if (t === 'dark') root.classList.add('dark');
+          if (g !== 'false') root.classList.add('fluent-glow-enabled');
+          if (a === 'false') root.classList.add('reduce-motion');
+          root.style.colorScheme = t === 'dark' ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

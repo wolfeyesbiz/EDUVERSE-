@@ -1,0 +1,18 @@
+# EDUVERSE Isolated C & Python Execution Sandbox Container
+# Build: docker build -f sandbox/Dockerfile.sandbox -t eduverse-sandbox:latest sandbox/
+# Run flags enforced by CodingSandboxService:
+#   docker run --rm --network=none --read-only --tmpfs /work:rw,exec,nosuid,size=64m \
+#     --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=32 --memory=128m \
+#     --cpus=0.5 --user=65534:65534 eduverse-sandbox:latest ...
+
+FROM debian:bookworm-slim
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends gcc python3 libc6-dev && \
+    rm -rf /var/lib/apt/lists/* && \
+    mkdir -p /work && chown 65534:65534 /work
+
+USER 65534:65534
+WORKDIR /work
+ENV PATH="/usr/bin:/bin"
+ENV PYTHONDONTWRITEBYTECODE="1"
